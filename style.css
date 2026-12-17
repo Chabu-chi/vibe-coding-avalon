@@ -51,16 +51,17 @@ input[type=checkbox]{accent-color:#155945;width:17px}
 .recent{display:flex;gap:6px;flex-wrap:wrap;max-height:144px;overflow:auto}
 .recent button{width:auto;margin:0;padding:6px 14px;min-height:44px;background:#e6f1eb;color:#184937;overflow-wrap:anywhere;max-width:100%}
 form small{display:block;margin-top:6px}
-:root{color-scheme:dark;--ice:#d7f3ff;--muted:#d4e5ef;--panel:#081e30;--silver:#aac5d7}
-body{min-height:100svh;color:#fff;font-family:"Avenir Next","Segoe UI",system-ui,"Thonburi","Noto Sans Thai",sans-serif;font-variant-numeric:tabular-nums;background:
-  radial-gradient(#8ad5fc26 .7px,transparent 1px) 0 0/6px 6px,
-  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 88 88'%3E%3Cg fill='none' stroke='%23001024' opacity='.25'%3E%3Cpath d='M22 10L32 22 22 34 12 22Z M22 15L27 22 22 29 17 22Z M66 59L71 66 66 73 61 66Z'/%3E%3Ccircle cx='22' cy='22' r='13' stroke-dasharray='2 2'/%3E%3C/g%3E%3C/svg%3E") 0 0/88px 88px,
-  radial-gradient(ellipse at 50% 64%,#326782,#173f5b 58%,#041323 100%);background-attachment:fixed}
+:root{color-scheme:dark;--ice:#fff1cf;--muted:#faebd4;--panel:#261c15;--silver:#cdae7f}
+body{min-height:100svh;color:#fff;font-family:"Avenir Next","Segoe UI",system-ui,"Thonburi","Noto Sans Thai",sans-serif;font-variant-numeric:tabular-nums;background:#221b14;isolation:isolate}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(#2213084d,#21180a26 32%,#16100796),url('./valley.jpg') 22% 20%/cover no-repeat}
+main>header,.table>h2,.table>p,.table>div:not(.arena),main>.link,.private section>p,.table>details{text-shadow:0 1px 4px #160c04,0 1px 10px #140a01}
+.table>details{background:#20170ecf;border-radius:12px;padding:10px;border-color:#c9ae7a}
+.table>div:not(.arena,.timer,.info,.results){background:#251b12cf;border-radius:10px;padding:2px 8px;width:fit-content;margin-inline:auto}
 main:not(.table){min-height:100svh;display:flex;justify-content:center;flex-direction:column;padding-block:18px}
 header,.player,.private strong{font-size:30px;font-weight:850;color:var(--ice);line-height:1.2}
-section{padding:26px 16px;background:linear-gradient(160deg,#163b54f7,#061521f7);border:1px solid #89b0c8;border-radius:18px;box-shadow:inset 0 1px #ffffff36,0 14px 30px #020f1e80}
+section{padding:26px 16px;background:linear-gradient(160deg,#503725ec,#1f1811f7);border:1px solid #c0a074;border-radius:18px;box-shadow:inset 0 1px #ffffff36,0 14px 30px #020f1e80}
 span,p,small,.link{color:var(--muted)}
-button{background:linear-gradient(#267fb7,#0b5289 55%,#0b4776);border-radius:12px;color:white;font-weight:700;box-shadow:inset 0 0 0 1px #8ec6e9,inset 0 2px 3px #c3e8ff80,0 4px 8px #010c1b66}
+button{background:linear-gradient(#8c6438,#68411f 55%,#57381e);border-radius:12px;color:white;font-weight:700;box-shadow:inset 0 0 0 1px #d4ac72,inset 0 2px 3px #ffe9bf80,0 4px 8px #010c1b66}
 button.link{background:none;box-shadow:none}
 button:focus-visible{outline:3px solid white;outline-offset:2px}
 .counts button[aria-pressed=false],input:not([type=checkbox]),.recent button,.info{background:var(--panel);color:white;border:1px solid var(--silver)}
@@ -83,10 +84,10 @@ em,.captain{font-weight:850;font-style:normal;color:#ffda72;font-size:1.12em}
 .table .results{background:var(--panel)}
 .table .seat span{color:inherit}
 .table .seat{border-radius:12px}
-.table .submit:disabled{color:white;background:#304960}
+.table .submit:disabled{color:white;background:#514232}
 .table .quests .current{outline:3px solid #fff}
 .table .quests .current strong{font-weight:900;font-size:24px}
-.table .legend{font-size:16px;background:#0b304c;color:white;width:fit-content;margin-inline:auto;padding:3px 10px;border-radius:12px}
+.table .legend{font-size:16px;background:#211507d9;color:white;width:fit-content;margin-inline:auto;padding:3px 10px;border-radius:12px}
 .table .legend em{white-space:nowrap}
 .table .leader span{font-size:16px;font-weight:850}
 @media(max-height:640px){main:not(.table){padding-block:10px}.private section{padding:12px}.private b{font-size:14px}.private p{font-size:14px}}
@@ -100,7 +101,7 @@ em,.captain{font-weight:850;font-style:normal;color:#ffda72;font-size:1.12em}
 .private .info{padding:10px;line-height:1.35}
 .private .info div{color:#ffdf7c;font-size:17px}
 @media(max-height:640px){.private .portrait{width:min(100%,40svh)}.private .portrait p{font-size:13px}.private .info{padding:6px;font-size:14px}}
-.manage{background:#0a2134;color:#d7f3ff}
+.manage{background:#302218;color:#fff1cf}
 .roster form,.roster li{display:flex;align-items:center;gap:8px}
 .roster form input{margin:0;min-width:0}
 .roster form button{margin:0;width:76px;flex-shrink:0}
@@ -109,13 +110,13 @@ em,.captain{font-weight:850;font-style:normal;color:#ffda72;font-size:1.12em}
 .roster .link{margin:0;color:#ffbaa9}
 .roster li button{flex-shrink:0}
 .roster p{margin:8px 0}
-dialog.confirm{width:min(372px,calc(100% - 32px));margin:auto;padding:26px 20px 20px;overflow-wrap:anywhere;text-align:center;color:#fff;background:radial-gradient(ellipse at top,#1b4764,transparent 68%),#081d2e;border:1px solid #92b7cd;border-radius:20px;box-shadow:inset 0 1px #ffffff38,0 20px 70px #0009}
+dialog.confirm{width:min(372px,calc(100% - 32px));margin:auto;padding:26px 20px 20px;overflow-wrap:anywhere;text-align:center;color:#fff;background:radial-gradient(ellipse at top,#5e442b,transparent 68%),#21160f;border:1px solid #d5b581;border-radius:20px;box-shadow:inset 0 1px #ffffff38,0 20px 70px #0009}
 .confirm::backdrop{background:#010d1ac2;backdrop-filter:blur(5px)}
 .confirm svg{width:42px;color:#ffd26a}
 .confirm h2{margin:10px 0 8px;font-size:22px;line-height:1.25}
 .confirm p{font-size:15px;line-height:1.5;text-wrap:balance;margin:0 auto 22px}
 .confirm form{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .confirm button{margin:0;font-size:15px;min-height:48px}
-.confirm button[value=cancel]{background:#102f47;box-shadow:inset 0 0 0 1px #62849b}
+.confirm button[value=cancel]{background:#3a2b1e;box-shadow:inset 0 0 0 1px #b89e78}
 .confirm button[value=accept]{background:linear-gradient(#ffdf86,#f2b849);color:#192837;box-shadow:inset 0 1px #fff5ca,0 3px 8px #0003}
 @media(prefers-reduced-motion:no-preference){.confirm[open]{animation:arrive .16s ease-out}}
