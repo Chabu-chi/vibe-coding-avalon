@@ -1,0 +1,29 @@
+{
+  "name": "avalon",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "node --test rules.test.mjs",
+    "build": "tsc --noEmit && vite build",
+    "dev": "vite",
+    "preview": "vite preview",
+    "db:start": "sh db.sh",
+    "db:stop": "sh db.sh stop",
+    "start": "npm run db:start && npm run build && npm run preview"
+  },
+  "keywords": [],
+  "type": "module",
+  "devDependencies": {
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "playwright": "^1.66.0",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.4"
+  },
+  "dependencies": {
+    "pg": "^8.23.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  }
+}
