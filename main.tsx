@@ -1,7 +1,7 @@
 import {ask} from "./confirm"
 import {namesRequest} from "./history"
 import Table, {type Seat} from "./Table"
-import Portrait from "./Portrait"
+import Portrait,{RoleArt} from "./Portrait"
 import {useState,useEffect} from 'react'
 import {createRoot} from 'react-dom/client'
 import {flushSync} from 'react-dom'
@@ -88,6 +88,8 @@ function App(){
   }
   const [n,count]=useState(5)
   const [extras,select]=useState<Role[]>([])
+  const [editingRoles,editRoles]=useState(false)
+  const [guide,showGuide]=useState(false)
   const [players,save]=useState<Player[]>([])
   const [pick,choose]=useState(-1)
   const [name,type]=useState('')
@@ -144,15 +146,20 @@ function App(){
       <button disabled={busy} onClick={()=>{manage(false);edit('');warn('')}}>Done</button>
     </div>
     if(!players.length)return <>
-      <h2>Number of players</h2>
-      <div className="counts">{[5,6,7,8,9,10].map(x=><button key={x} aria-pressed={n===x} onClick={()=>count(x)}>{x}</button>)}</div>
-      <p>Good {allies} · Evil {evil}</p>
-      <details><summary>Optional roles ({extras.length})</summary>
-        <div className="options">{options.map(r=><label key={r}><input type="checkbox" checked={extras.includes(r)} onChange={e=>select(e.target.checked?[...extras,r]:extras.filter(x=>x!==r))}/>{r}</label>)}</div>
-      </details>
-      {issue&&<p className="evil">{issue}</p>}
-      <button className="manage" onClick={()=>manage(true)}>Manage Players</button>
-      <button disabled={busy||!!issue} onClick={()=>save(shuffle(roles).map(role=>({role,name:''})))}>Shuffle cards</button>
+      <button className="guide-link" aria-label="Role Guide" title="Role Guide" onClick={()=>showGuide(true)}>?</button>
+      <h2 id="players-label">Number of players</h2>
+      <div className="stepper" role="group" aria-labelledby="players-label">
+        <button aria-label="Decrease players" disabled={n===5} onClick={()=>count(n-1)}>−</button>
+        <output aria-label="Players">{n}</output>
+        <button aria-label="Increase players" disabled={n===10} onClick={()=>count(n+1)}>+</button>
+      </div>
+      <p className="balance">{allies} Good · {evil} Evil</p>
+      <button className="role-link" aria-label="Special Roles" onClick={()=>editRoles(true)}>
+        Special Roles <span>{extras.length?extras.join(", "):"None"}</span>
+      </button>
+      {issue&&<p className="evil" role="alert">{issue}</p>}
+      <button className="deal" disabled={busy||!!issue} onClick={()=>save(shuffle(roles).map(role=>({role,name:''})))}>Shuffle &amp; Deal</button>
+      <button className="link manage" onClick={()=>manage(true)}>Manage Players</button>
       {offline&&<p>Local database offline. Using browser names.</p>}
       {storageError&&<p>Browser backup unavailable.</p>}
     </>
@@ -190,8 +197,87 @@ function App(){
     </>
   }
   if(seats.length===n && pick===-1)return <Table seats={seats} roles={seats.map(s=>players[s.number-1].role)} reset={()=>{seat([]);save([])}}/>
-  return <main className={open?"private":""}><header>Avalon</header><section>{screen()}</section>
+  if(guide)return <RoleGuide close={()=>{
+    showGuide(false)
+    requestAnimationFrame(()=>document.querySelector<HTMLButtonElement>('.guide-link')?.focus())
+  }}/>
+  if(editingRoles)return <SpecialRoles n={n} selected={extras} close={choices=>{if(choices)select(choices);editRoles(false)}}/>
+  return <main className={open?"private":!players.length&&!managing?"setup":""}><header>Avalon</header><section>{screen()}</section>
     {players.length>0&&!current?.name&&<button className="link" onClick={async()=>{if(await ask("Restart deal?","These cards will be discarded. Saved players will stay.","Restart"))location.reload()}}>Restart</button>}
   </main>
 }
 createRoot(document.getElementById('root')!).render(<App/>)
+
+const court:Role[]=['Percival','Morgana','Mordred']
+const abilities={
+  Percival:'Sees Merlin. If Morgana is in play, both look like Merlin.',
+  Morgana:'Appears as Merlin to Percival.',
+  Mordred:'Hidden from Merlin, but known to Evil allies except Oberon.',
+  Oberon:'Hidden from other Evil players and cannot see them. Merlin sees Oberon.'
+}
+const guideRoles:Record<Role,string>={
+  Merlin:'Sees all Evil players except Mordred. Stay hidden from the Assassin.',
+  Percival:abilities.Percival,
+  'Loyal Servant of Arthur':'Knows no other roles. Help quests succeed and protect Merlin.',
+  Assassin:'Knows Evil allies except Oberon. After three successful quests, identify Merlin to win.',
+  Morgana:'Appears as Merlin to Percival. Knows Evil allies except Oberon.',
+  Mordred:abilities.Mordred,
+  Oberon:abilities.Oberon,
+  'Minion of Mordred':'Knows Evil allies except Oberon. Can play Success or Fail on quests.'
+}
+function RoleGuide({close}:{close:()=>void}){
+  return <main className="role-page guide" onKeyDown={e=>{if(e.key==='Escape')close()}}>
+    <div className="role-top">
+      <button className="link" autoFocus onClick={close}>‹ Back</button>
+      <h1>Role Guide</h1>
+      <small>Classic</small>
+    </div>
+    <div className="role-list" tabIndex={0} role="region" aria-label="Classic roles">
+      {(Object.keys(guideRoles) as Role[]).map(role=>
+        <article key={role} aria-label={role}>
+          <RoleArt role={role}/>
+          <div>
+            <small className={good(role)?'good':'evil'}>{good(role)?'Good':'Evil'}</small>
+            <h2>{role}</h2>
+            <p>{guideRoles[role]}</p>
+          </div>
+        </article>
+      )}
+    </div>
+  </main>
+}
+function SpecialRoles({n,selected,close}:{n:number,selected:Role[],close:(choices?:Role[])=>void}){
+  const [draft,choose]=useState(selected)
+  const {issue,evil}=setup(n,draft)
+  const active=court.length===draft.length&&court.every(r=>draft.includes(r))
+  const limit=evil-1
+  return <main className="role-page">
+    <div className="role-top">
+      <button className="link" onClick={()=>close()}>‹ Back</button>
+      <h1>Special Roles</h1>
+      <small>{n} players</small>
+    </div>
+    <div className="role-list">
+      <button className="pack" disabled={n<7} aria-pressed={active} aria-label="Court Intrigue" onClick={()=>choose([...court])}>
+        <span className="trio">{court.map(role=><RoleArt key={role} role={role}/>)}</span>
+        <span><strong>Court Intrigue</strong><small>{n<7?'Requires 7+ players':active?'Selected':'Use this pack'}</small></span>
+      </button>
+      <p>Percival, Morgana and Mordred</p>
+      <p>{n<7?'Morgana and Mordred need two Evil slots in addition to Assassin. Go back and select 7–10 players to use this pack.':'This preset replaces your selection. Adjust any role below.'}</p>
+      <h2>Custom roles</h2>
+      <p>Merlin and Assassin are always included. Choose up to {limit} extra Evil {limit===1?'role':'roles'}.</p>
+      {options.map(role=><label key={role}>
+        <RoleArt role={role}/>
+        <span><strong>{role}</strong> <small className={good(role)?'good':'evil'}>{good(role)?'Good':'Evil'}</small>
+          <span id={role}>{abilities[role]}</span>
+        </span>
+        <input type="checkbox" aria-label={role} aria-describedby={role} checked={draft.includes(role)}
+          onChange={e=>choose(e.target.checked?[...draft,role]:draft.filter(x=>x!==role))}/>
+      </label>)}
+    </div>
+    <footer>
+      {issue&&<p role="alert">{issue} {draft.filter(r=>!good(r)).length>limit?'Keep up to '+limit+' extra Evil '+(limit===1?'role.':'roles.'):''}</p>}
+      <button className="deal" disabled={!!issue} onClick={()=>close(draft)}>Confirm</button>
+    </footer>
+  </main>
+}

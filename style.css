@@ -14,11 +14,10 @@ button,input{font:inherit;min-height:48px;border-radius:10px;border:none}
 button,summary,label{cursor:pointer;touch-action:manipulation}
 button{background:#155945;color:white;font-weight:600;width:100%;margin-top:18px}
 button:disabled{opacity:.38;cursor:default}
-.counts,.deck,.options,ul{display:grid;gap:6px}
-.counts{grid-template-columns:repeat(6,1fr);margin-bottom:14px}
+.deck,ul{display:grid;gap:6px}
 .deck{grid-template-columns:repeat(5,1fr)}
-.counts button,.deck button{margin:0;padding:0}
-.counts button[aria-pressed=false],.deck button:disabled,.info{background:#eef2ef;color:#233e35}
+.deck button{margin:0;padding:0}
+.deck button:disabled,.info{background:#eef2ef;color:#233e35}
 .deck button{aspect-ratio:2/3;background:#183f36;color:#fff7da;border:1px solid #112f28;padding:3px;border-radius:7px;box-shadow:0 2px 3px #10292226}
 .back{display:flex;height:100%;align-items:center;justify-content:center;flex-direction:column;border:1px solid #d4bb80;border-radius:4px;color:inherit;font:bold 18px/1.1 Georgia,serif}
 .back svg{height:53%;max-width:85%;color:#ebce8d}
@@ -28,7 +27,7 @@ button:disabled{opacity:.38;cursor:default}
 @media(max-width:340px){.deck{grid-template-columns:repeat(4,1fr)}}
 input:not([type=checkbox]){width:100%;padding:10px;border:1px solid #adbbb4;margin-top:18px}
 details{text-align:left;border-top:1px solid #dde3df;padding-top:15px}
-.options,ul{grid-template-columns:repeat(2,minmax(0,1fr));list-style:none;text-align:left;padding:0}
+ul{grid-template-columns:repeat(2,minmax(0,1fr));list-style:none;text-align:left;padding:0}
 label{display:flex;align-items:center;gap:5px;font-size:15px}
 input[type=checkbox]{accent-color:#155945;width:17px}
 .info{border-radius:10px;padding:14px}
@@ -64,7 +63,7 @@ span,p,small,.link{color:var(--muted)}
 button{background:linear-gradient(#8c6438,#68411f 55%,#57381e);border-radius:12px;color:white;font-weight:700;box-shadow:inset 0 0 0 1px #d4ac72,inset 0 2px 3px #ffe9bf80,0 4px 8px #010c1b66}
 button.link{background:none;box-shadow:none}
 button:focus-visible{outline:3px solid white;outline-offset:2px}
-.counts button[aria-pressed=false],input:not([type=checkbox]),.recent button,.info{background:var(--panel);color:white;border:1px solid var(--silver)}
+input:not([type=checkbox]),.recent button,.info{background:var(--panel);color:white;border:1px solid var(--silver)}
 input::placeholder{color:var(--muted)}
 .player small{font-size:17px;color:var(--ice)}
 .player+h2{font-size:19px;font-weight:500;margin:6px 0 24px}
@@ -101,7 +100,6 @@ em,.captain{font-weight:850;font-style:normal;color:#ffda72;font-size:1.12em}
 .private .info{padding:10px;line-height:1.35}
 .private .info div{color:#ffdf7c;font-size:17px}
 @media(max-height:640px){.private .portrait{width:min(100%,40svh)}.private .portrait p{font-size:13px}.private .info{padding:6px;font-size:14px}}
-.manage{background:#302218;color:#fff1cf}
 .roster form,.roster li{display:flex;align-items:center;gap:8px}
 .roster form input{margin:0;min-width:0}
 .roster form button{margin:0;width:76px;flex-shrink:0}
@@ -120,3 +118,61 @@ dialog.confirm{width:min(372px,calc(100% - 32px));margin:auto;padding:26px 20px 
 .confirm button[value=cancel]{background:#3a2b1e;box-shadow:inset 0 0 0 1px #b89e78}
 .confirm button[value=accept]{background:linear-gradient(#ffdf86,#f2b849);color:#192837;box-shadow:inset 0 1px #fff5ca,0 3px 8px #0003}
 @media(prefers-reduced-motion:no-preference){.confirm[open]{animation:arrive .16s ease-out}}
+body:has(.setup)::before{background-image:linear-gradient(#190e0626,#20100844 22%,#180e08d9 50%,#120b07f5),url('./valley.jpg')}
+main.setup{max-width:400px;padding:18px 24px calc(16px + env(safe-area-inset-bottom));justify-content:flex-end}
+.setup header{font:normal clamp(46px,8svh,72px)/1.1 Georgia,serif;text-transform:uppercase;letter-spacing:.08em;text-indent:.08em;color:#fff2d4;text-shadow:0 2px 10px #190b04,0 1px 3px #1c0d02;margin:auto 0 clamp(22px,7svh,80px)}
+.setup section{padding:0;background:none;box-shadow:none;border:0;text-shadow:0 1px 5px #120900}
+.setup h2{margin:0;font-size:16px;font-weight:600;color:#fff4df}
+.stepper{display:grid;grid-template-columns:50px 90px 50px;align-items:center;justify-content:center;margin:6px 0}
+.stepper output{font:normal 54px/1.15 Georgia,serif;color:#ffe0a4}
+.stepper button{margin:0;padding:0;border-radius:50%;height:50px;font:400 30px/1 system-ui;color:#fff2cc;background:#342316;border:1px solid #dfbe85;box-shadow:inset 0 2px 5px #ffdc972e,0 3px 6px #140c06aa}
+.stepper button:disabled{opacity:.45;background:#201912;box-shadow:none}
+.stepper button:enabled:active{background:#5a4028;transform:translateY(2px)}
+.setup p{margin:0;font-size:14px;line-height:1.35}
+.setup .balance{font-size:16px;color:#ffe6bf}
+.deal{background:linear-gradient(#ffdfa1,#dfac5b);color:#2e1909;border:1px solid #ffde9b;box-shadow:inset 0 1px #fff3ce,0 4px 10px #130b0699;font-size:18px;margin:8px 0 0;min-height:54px}
+.setup .manage{color:#f0dabb;font-size:15px;font-weight:500;margin:4px 0 0}
+@media(max-height:680px){
+  main.setup{padding-block:10px}
+  .setup header{margin-bottom:18px}
+  .stepper{margin:2px 0}
+  .deal{min-height:48px}
+}
+@media(min-height:900px){main.setup{padding-bottom:9svh}}
+.setup .role-link{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px;text-align:left;min-height:60px;padding:10px 0;margin:20px 0 14px;border-radius:0;border-block:1px solid #e2bf805e;background:none;box-shadow:none;color:#fff4dc}
+.role-link span{text-align:right;font-size:14px;font-weight:400}
+.role-link:after{content:'›';font-size:24px;color:#ffd990}
+.setup button,.role-page button{-webkit-tap-highlight-color:transparent}
+main.role-page{display:grid;grid-template-rows:auto minmax(0,1fr) auto;height:100svh;min-height:0;padding:0 16px;background:#1b120be8;text-align:left}
+.role-top,.role-page label,.pack{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.role-top{border-bottom:1px solid #e7c58e66}
+.role-top h1{font:normal clamp(19px,5.5vw,25px) Georgia,serif;margin:0}
+.role-top .link{margin:0;padding:0;font-size:15px}
+.role-list{overflow-y:auto;overscroll-behavior:contain;padding:0 3px;scrollbar-width:thin}
+.role-page .art{flex:none;width:53px;aspect-ratio:3/4;border-radius:8px;box-shadow:0 0 0 1px #ddbb78}
+.role-page .pack{justify-content:center;gap:18px;margin:16px 0 10px;padding:10px;background:#513922;box-shadow:inset 0 0 0 1px #ad8d59;color:#fff3d4}
+.pack:disabled{opacity:1;background:#322a23;box-shadow:inset 0 0 0 1px #716457}
+.pack[aria-pressed=true]{box-shadow:inset 0 0 0 2px #ffda83}
+.pack small{display:block;color:#ffdd9a;font-weight:500}
+.trio{display:flex;padding-left:12px}
+.trio .art{width:39px;margin-left:-12px}
+.role-page p{font-size:14px;line-height:1.35;margin:5px 0 10px}
+.pack+p{font-weight:600;color:#fff4dc}
+.role-page h2{margin:18px 0 0;font-size:18px}
+.role-page label{padding:12px 0;border-top:1px solid #e7c58e47}
+.role-page label>span{flex:1}
+.role-page label span span{display:block;font-size:14px;line-height:1.35;margin-top:4px}
+.role-page strong{color:#fff3da;font:700 17px Georgia,serif}
+.role-page .good{color:#99d9ff}
+.role-page input[type=checkbox]{width:21px;height:21px;min-height:0;accent-color:#ffcf7c;flex:none}
+.role-page footer{padding:4px 0 max(12px,env(safe-area-inset-bottom));border-top:1px solid #e7c58e66}
+.role-page [role=alert]{color:#ffce9b;margin-bottom:0}
+.setup{position:relative}
+.setup .guide-link{position:absolute;top:max(12px,env(safe-area-inset-top));right:14px;margin:0;width:46px;height:46px;min-height:46px;padding:0;border-radius:50%;border:1px solid #efcf95;background:#21170ee6;color:#ffe4ad;font:700 25px Georgia,serif;box-shadow:0 2px 6px #120b0766}
+.guide .role-list:focus-visible{outline:2px solid #eac68b;outline-offset:-2px}
+.guide article{display:flex;align-items:center;gap:14px;padding:16px 0}
+.guide article+article{border-top:1px solid #e7c58e47}
+.guide .art{width:clamp(72px,22vw,98px)}
+.guide article small{font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:12px}
+.guide h2{margin:2px 0 5px;color:#ffebc6;font:700 19px/1.15 Georgia,serif}
+.guide p{margin:0;line-height:1.45}
